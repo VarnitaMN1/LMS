@@ -481,13 +481,13 @@ export default function Landing() {
               <h3 className="font-semibold mb-4">Quick Links</h3>
               <ul className="space-y-3 text-sm">
                 <li>
-                  <Link href="/faculty">
-                    <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-faculty-footer">Faculty Portal</a>
+                  <Link href="/faculty" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-faculty-footer">
+                    Faculty Portal
                   </Link>
                 </li>
                 <li>
-                  <Link href="/student">
-                    <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-student-footer">Student Portal</a>
+                  <Link href="/student" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-student-footer">
+                    Student Portal
                   </Link>
                 </li>
                 <li>
