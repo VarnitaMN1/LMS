@@ -11,13 +11,14 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground border border-primary-border",
+          // Use HSL variables so the color adapts to theme and is consistent
+          "bg-[color:hsl(var(--button-primary))] text-[color:hsl(var(--button-primary-foreground))] border [border-color:hsl(var(--button-primary-border))]",
         destructive:
           "bg-destructive text-destructive-foreground border border-destructive-border",
         outline:
           // Shows the background color of whatever card / sidebar / accent background it is inside of.
-          // Inherits the current text color.
-          " border [border-color:var(--button-outline)]  shadow-xs active:shadow-none ",
+          // Uses primary border and text color to match dark-green outline look.
+          " border [border-color:hsl(var(--button-primary-border))] text-[color:hsl(var(--button-primary))] shadow-xs active:shadow-none ",
         secondary: "border bg-secondary text-secondary-foreground border border-secondary-border ",
         // Add a transparent border so that when someone toggles a border on later, it doesn't shift layout/size.
         ghost: "border border-transparent",

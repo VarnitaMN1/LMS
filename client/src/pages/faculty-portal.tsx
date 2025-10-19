@@ -30,6 +30,7 @@ import {
   XCircle,
   AlertCircle,
 } from "lucide-react";
+import logoImage from "@assets/{5C0B302D-4B72-46CC-8421-4C401D725EF0}_1760797323627.png";
 import { leaveTypesByRole, type LeaveApplication, type LeaveBalance, insertLeaveApplicationSchema } from "@shared/schema";
 import { format } from "date-fns";
 
@@ -38,6 +39,7 @@ const leaveFormSchema = insertLeaveApplicationSchema.extend({
   startDate: z.string().min(1, "Start date is required"),
   endDate: z.string().min(1, "End date is required"),
   reason: z.string().min(10, "Reason must be at least 10 characters"),
+  section: z.string().min(1, "Section is required"),
 });
 
 export default function FacultyPortal() {
@@ -59,6 +61,7 @@ export default function FacultyPortal() {
       userName: "Dr. John Smith",
       userRole: "faculty",
       leaveType: "",
+      section: "",
       startDate: "",
       endDate: "",
       reason: "",
@@ -111,12 +114,11 @@ export default function FacultyPortal() {
               </Button>
             </Link>
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-                <Briefcase className="h-5 w-5 text-primary-foreground" />
-              </div>
+              <img src={logoImage} alt="Sahyadri LMS logo" className="h-9 w-9 rounded-md object-cover" />
               <div>
-                <h1 className="font-serif text-lg font-semibold">Faculty Portal</h1>
-                <p className="text-xs text-muted-foreground">Leave Management</p>
+                <h1 className="font-serif text-lg font-semibold">Sahyadri LMS</h1>
+                <p className="text-xs text-muted-foreground">Faculty Portal</p>
+                {/* faculty identifier moved to the Apply form */}
               </div>
             </div>
           </div>
@@ -198,6 +200,20 @@ export default function FacultyPortal() {
                         <Input type="text" placeholder="e.g., 3 days" disabled className="bg-muted" />
                         <p className="text-xs text-muted-foreground">Calculated automatically</p>
                       </div>
+
+                      <FormField
+                        control={form.control}
+                        name="section"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Section *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="e.g., Dept-A" data-testid="input-section" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
 
                       <FormField
                         control={form.control}

@@ -30,6 +30,7 @@ import {
   XCircle,
   AlertCircle,
 } from "lucide-react";
+import logoImage from "@assets/{5C0B302D-4B72-46CC-8421-4C401D725EF0}_1760797323627.png";
 import { leaveTypesByRole, type LeaveApplication, type LeaveBalance, insertLeaveApplicationSchema } from "@shared/schema";
 import { format } from "date-fns";
 
@@ -38,6 +39,8 @@ const leaveFormSchema = insertLeaveApplicationSchema.extend({
   startDate: z.string().min(1, "Start date is required"),
   endDate: z.string().min(1, "End date is required"),
   reason: z.string().min(10, "Reason must be at least 10 characters"),
+  usn: z.string().min(1, "USN is required"),
+  section: z.string().min(1, "Section is required"),
 });
 
 export default function StudentPortal() {
@@ -58,7 +61,9 @@ export default function StudentPortal() {
       userId: "student-1",
       userName: "Jane Doe",
       userRole: "student",
+      usn: "",
       leaveType: "",
+      section: "",
       startDate: "",
       endDate: "",
       reason: "",
@@ -79,10 +84,12 @@ export default function StudentPortal() {
         userId: "student-1",
         userName: "Jane Doe",
         userRole: "student",
-        leaveType: "",
-        startDate: "",
-        endDate: "",
-        reason: "",
+          leaveType: "",
+          usn: "",
+          section: "",
+          startDate: "",
+          endDate: "",
+          reason: "",
       });
       setSelectedTab("status");
     },
@@ -111,12 +118,11 @@ export default function StudentPortal() {
               </Button>
             </Link>
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-chart-5">
-                <GraduationCap className="h-5 w-5 text-white" />
-              </div>
+              <img src={logoImage} alt="Sahyadri LMS logo" className="h-9 w-9 rounded-md object-cover" />
               <div>
-                <h1 className="font-serif text-lg font-semibold">Student Portal</h1>
-                <p className="text-xs text-muted-foreground">Leave Management</p>
+                <h1 className="font-serif text-lg font-semibold">Sahyadri LMS</h1>
+                <p className="text-xs text-muted-foreground">Student Portal</p>
+                {/* student identifiers moved to the Apply form */}
               </div>
             </div>
           </div>
@@ -198,6 +204,34 @@ export default function StudentPortal() {
                         <Input type="text" placeholder="e.g., 3 days" disabled className="bg-muted" />
                         <p className="text-xs text-muted-foreground">Calculated automatically</p>
                       </div>
+
+                      <FormField
+                        control={form.control}
+                        name="section"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Section *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="e.g., SE-A" data-testid="input-section" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name="usn"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>USN *</FormLabel>
+                            <FormControl>
+                              <Input placeholder="e.g., USN123456" data-testid="input-usn" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
 
                       <FormField
                         control={form.control}

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import heroImage from "@assets/generated_images/Campus_collaboration_scene_6d28290e.png";
+import logoImage from "@assets/{5C0B302D-4B72-46CC-8421-4C401D725EF0}_1760797323627.png";
 
 export default function Landing() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,10 +32,8 @@ export default function Landing() {
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
           <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary">
-              <GraduationCap className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <span className="font-serif text-xl font-semibold">Leave Portal</span>
+            <img src={logoImage} alt="Sahyadri LMS logo" className="h-9 w-9 rounded-md object-cover" />
+            <span className="font-serif text-xl font-semibold">Sahyadri LMS</span>
           </div>
 
           {/* Desktop Navigation */}
@@ -112,7 +111,7 @@ export default function Landing() {
             <div className="lg:col-span-3 space-y-8">
               <div className="space-y-4">
                 <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-                  Streamlined Leave Management for Your Institute
+                  Sahyadri LMS
                 </h1>
                 <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl">
                   A comprehensive platform designed for faculty and students to manage leave applications, track status in real-time, and access policies with ease.
@@ -134,21 +133,7 @@ export default function Landing() {
                 </Link>
               </div>
 
-              {/* Quick Stats */}
-              <div className="grid grid-cols-3 gap-4 pt-8">
-                <div className="space-y-1" data-testid="stat-active-users">
-                  <div className="text-2xl sm:text-3xl font-bold text-foreground">500+</div>
-                  <div className="text-xs sm:text-sm text-muted-foreground">Active Users</div>
-                </div>
-                <div className="space-y-1" data-testid="stat-leaves-processed">
-                  <div className="text-2xl sm:text-3xl font-bold text-foreground">2.5k</div>
-                  <div className="text-xs sm:text-sm text-muted-foreground">Leaves Processed</div>
-                </div>
-                <div className="space-y-1" data-testid="stat-avg-response">
-                  <div className="text-2xl sm:text-3xl font-bold text-foreground">24h</div>
-                  <div className="text-xs sm:text-sm text-muted-foreground">Avg Response</div>
-                </div>
-              </div>
+              {/* Stats moved to portals */}
             </div>
 
             {/* Hero Image */}
@@ -506,17 +491,24 @@ export default function Landing() {
             <div>
               <h3 className="font-semibold mb-4">Contact</h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <li className="flex items-center gap-2" data-testid="text-address">
+                <li className="flex items-start gap-2">
+                  <Phone className="h-4 w-4 mt-1" />
+                  <div>
+                    <div>Phone Number: +91 824 2277222 / 333</div>
+                    <div>Mobile: +91 94498 45959</div>
+                  </div>
+                </li>
+                <li className="flex items-center gap-2">
                   <MapPin className="h-4 w-4" />
-                  <span>123 University Ave, Campus</span>
+                  <a href="https://maps.app.goo.gl/TeFc9v7qCFtbE9o58" className="hover:underline">Sahyadri Campus, Adyar, Mangaluru</a>
                 </li>
-                <li className="flex items-center gap-2" data-testid="text-email">
+                <li className="flex items-center gap-2">
                   <Mail className="h-4 w-4" />
-                  <span>leave@institute.edu</span>
+                  <a href="mailto:info@sahyadri.edu.in" className="hover:underline">info@sahyadri.edu.in</a>
                 </li>
-                <li className="flex items-center gap-2" data-testid="text-phone">
-                  <Phone className="h-4 w-4" />
-                  <span>+1 (555) 123-4567</span>
+                <li className="flex items-center gap-2">
+                  <Mail className="h-4 w-4" />
+                  <a href="mailto:principal@sahyadri.edu.in" className="hover:underline">principal@sahyadri.edu.in</a>
                 </li>
               </ul>
             </div>
